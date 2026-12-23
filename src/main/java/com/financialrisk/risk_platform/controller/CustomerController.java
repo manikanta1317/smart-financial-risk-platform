@@ -1,10 +1,10 @@
 package com.financialrisk.risk_platform.controller;
 
+import com.financialrisk.risk_platform.dto.RiskAssessmentResponse;
 import com.financialrisk.risk_platform.model.Customer;
 import com.financialrisk.risk_platform.service.RiskService;
 
 import jakarta.validation.Valid;
-
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -16,14 +16,18 @@ public class CustomerController {
         this.riskService = riskService;
     }
 
-    @GetMapping("/api/risk")
-    public String getRisk() {
-        return riskService.calculateRisk();
-    }
-
     @PostMapping("/api/customers")
-    public String registerCustomer(@Valid @RequestBody Customer customer) {
+    public RiskAssessmentResponse registerCustomer(
+            @Valid @RequestBody Customer customer) {
 
-        return "Customer " + customer.getName() + " received successfully!";
+        double dti = riskService.calculateDTI(customer);
+
+        String riskCategory = riskService.categorizeRisk(dti);
+
+        return new RiskAssessmentResponse(
+                customer.getCustomerId(),
+                dti,
+                riskCategory
+        );
     }
 }

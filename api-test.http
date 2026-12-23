@@ -7,7 +7,8 @@ Content-Type: application/json
     "name": "Rahul",
     "age": 28,
     "annualIncome": 800000,
-    "existingLoan": 200000
+    "existingLoan": 200000,
+    "monthlyDebtPayment": 15000
 }
 
 ### Test Invalid Customer
@@ -20,4 +21,44 @@ Content-Type: application/json
     "age": -5,
     "annualIncome": -50000,
     "existingLoan": 200000
+    //"monthlyDebtPayment": 15000
+}
+
+### Low Risk - 30%
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+    "customerId": 101,
+    "name": "Rahul",
+    "age": 28,
+    "annualIncome": 600000,
+    "existingLoan": 200000,
+    "monthlyDebtPayment": 15000
+}
+
+### Medium Risk - 50%
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+    "customerId": 102,
+    "name": "Karthik",
+    "age": 30,
+    "annualIncome": 600000,
+    "existingLoan": 300000,
+    "monthlyDebtPayment": 25000
+}
+
+### High Risk - 60%
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+    "customerId": 103,
+    "name": "Arun",
+    "age": 35,
+    "annualIncome": 600000,
+    "existingLoan": 400000,
+    "monthlyDebtPayment": 30000
 }

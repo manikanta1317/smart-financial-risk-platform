@@ -2,7 +2,11 @@ package com.financialrisk.risk_platform.model;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
+
+import jakarta.validation.constraints.Positive;
+
 
 public class Customer {
 
@@ -11,10 +15,13 @@ public class Customer {
     private String name;
     @Min(value = 18, message = "Customer must be at least 18 years old")
     private int age;
-    @PositiveOrZero(message = "Annual income cannot be negative")
+    @Positive(message = "Annual income must be positive")
     private double annualIncome;
     @PositiveOrZero(message = "Existing loan cannot be negative")
     private double existingLoan;
+    @NotNull(message = "Monthly debt payment is required")
+    @PositiveOrZero(message = "Monthly debt payment cannot be negative")
+    private Double monthlyDebtPayment;
 
     public int getCustomerId() {
         return customerId;
@@ -54,5 +61,13 @@ public class Customer {
 
     public void setExistingLoan(double existingLoan) {
         this.existingLoan = existingLoan;
+    }
+
+    public double getMonthlyDebtPayment() {
+    return monthlyDebtPayment;
+    }
+
+    public void setMonthlyDebtPayment(Double monthlyDebtPayment) {
+        this.monthlyDebtPayment = monthlyDebtPayment;
     }
 }

@@ -9,3 +9,15 @@ Content-Type: application/json
     "annualIncome": 800000,
     "existingLoan": 200000
 }
+
+### Test Invalid Customer
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+    "customerId": 102,
+    "name": "",
+    "age": -5,
+    "annualIncome": -50000,
+    "existingLoan": 200000
+}

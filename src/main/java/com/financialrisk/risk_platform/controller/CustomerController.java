@@ -3,6 +3,8 @@ package com.financialrisk.risk_platform.controller;
 import com.financialrisk.risk_platform.model.Customer;
 import com.financialrisk.risk_platform.service.RiskService;
 
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -20,7 +22,7 @@ public class CustomerController {
     }
 
     @PostMapping("/api/customers")
-    public String registerCustomer(@RequestBody Customer customer) {
+    public String registerCustomer(@Valid @RequestBody Customer customer) {
 
         return "Customer " + customer.getName() + " received successfully!";
     }

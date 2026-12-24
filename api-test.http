@@ -53,10 +53,34 @@ POST http://localhost:8080/api/customers
 Content-Type: application/json
 
 {
-    "customerId": 103,
     "name": "Arun",
     "age": 35,
     "annualIncome": 600000,
     "existingLoan": 400000,
     "monthlyDebtPayment": 30000
 }
+###
+
+GET http://localhost:8080/api/customers/2
+Accept: application/json
+
+### Update customer
+PUT http://localhost:8080/api/customers/2
+Content-Type: application/json
+
+{
+    "name": "Rahul",
+    "age": 29,
+    "annualIncome": 900000,
+    "existingLoan": 150000,
+    "monthlyDebtPayment": 12000
+}
+###
+GET http://localhost:8080/api/customers/2
+
+### Delete customer
+DELETE http://localhost:8080/api/customers/1
+
+### Verify deletion
+GET http://localhost:8080/api/customers/1
+Accept: application/json

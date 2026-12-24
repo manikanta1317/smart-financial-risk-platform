@@ -29,7 +29,6 @@ POST http://localhost:8080/api/customers
 Content-Type: application/json
 
 {
-    "customerId": 101,
     "name": "Rahul",
     "age": 28,
     "annualIncome": 600000,
@@ -42,7 +41,6 @@ POST http://localhost:8080/api/customers
 Content-Type: application/json
 
 {
-    "customerId": 102,
     "name": "Karthik",
     "age": 30,
     "annualIncome": 600000,
